@@ -5,11 +5,13 @@ import type { Register, Totais } from "./types/Registers";
 import { RegisterList } from "./components/RegisterList";
 import { ResumeFilterPeriod } from "./components/ResumeFilterPeriod";
 import { formatToReal } from "./utils/FormatValue";
+import { EditRegisterPeriod } from "./components/EditRegisterPeriod";
 
 export const App = () => {
   const [registers, setRegister] = useState<Register[]>([]);
   const [totais, setTotais] = useState<Totais | null>(null);
   const [showFilter, setShowFilter] = useState(false);
+  const [showEdit, setShowEdit] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
 
   const getToday = (): string => {
@@ -25,16 +27,15 @@ export const App = () => {
     const ofDay = list.filter(r => r.date === today).reverse();
     setRegister(ofDay);
 
-
     const totais = await caculateTotais(today, today);
     setTotais(totais);
   }
 
   useEffect(() => {
-    if (showFilter && filterRef.current) {
+    if (showFilter && showEdit && filterRef.current) {
       filterRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [showFilter]);
+  }, [showFilter, showEdit]);
 
   useEffect(() => {
     loadDataOfToday();
@@ -79,17 +80,30 @@ export const App = () => {
               </ul>
             </>
           )}
+          <br />
+          <hr />
+        </div>
+        
+        <div className="w-11/12 mt-3 font-patrick font-semibold text-xl">
+          <button
+            className="flex p-2 bg-pink-50 hover:bg-pink-100 hover:shadow-inner rounded-t-md cursor-pointer transition-colors duration-200"
+            onClick={() => setShowFilter(!showFilter)}>
+            {showFilter ? 'Fechar' : 'Gerar relatório'}
+          </button>
+        </div>
+        <div ref={filterRef} className="w-11/12 mt-3">
+          {showFilter && <ResumeFilterPeriod />}
         </div>
 
         <div className="w-11/12 mt-3 font-patrick font-semibold text-xl">
           <button
             className="flex p-2 bg-pink-50 hover:bg-pink-100 hover:shadow-inner rounded-t-md cursor-pointer transition-colors duration-200"
-            onClick={() => setShowFilter(!showFilter)}>
-            {showFilter ? 'Fechar Filtro por Período' : 'Filtro por Período'}
+            onClick={() => setShowEdit(!showEdit)}>
+            {showEdit ? 'Fechar' : 'Editar registro'}
           </button>
         </div>
         <div ref={filterRef} className="w-11/12 mt-3">
-          {showFilter && <ResumeFilterPeriod />}
+          {showEdit && <EditRegisterPeriod />}
         </div>
 
       </div>

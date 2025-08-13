@@ -23,6 +23,7 @@ export const ResumeFilterPeriod = () => {
         setVisibleResult(true);
     };
 
+
     useEffect(() => {
         if (registers.length > 0) {
             requestAnimationFrame(() => {
@@ -30,6 +31,8 @@ export const ResumeFilterPeriod = () => {
             });
         }
     }, [registers]);
+
+
 
     const generateReport = () => {
         switch (relatorioTipo) {
@@ -46,7 +49,9 @@ export const ResumeFilterPeriod = () => {
     };
 
     return (
+
         <div>
+
             <div className='flex'>
                 <div className='flex flex-col items-center font-patrick text-[18px]'>
                     <h1 className='font-semibold'>Inicio</h1>
@@ -130,6 +135,7 @@ export const ResumeFilterPeriod = () => {
                                 Gerar Relatório PDF
                             </button>
                         </div>
+                        <hr />
                     </div>
                 </>
             )}

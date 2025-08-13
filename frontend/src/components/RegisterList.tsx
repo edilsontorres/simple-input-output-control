@@ -51,8 +51,8 @@ export const RegisterList = ({ registers, updateRegisters }: Props) => {
 
     if (registers.length === 0) {
         return <div className='flex flex-col items-start w-full font-patrick'>
-            <h2 className='text-3xl font-semibold'>Registros de hoje:</h2>
-            <p>Nenhum registro pra hoje</p>
+            <h2 className='text-3xl font-semibold'>Registros</h2>
+            <p>Nenhum registro</p>
         </div>
     }
 
@@ -60,7 +60,7 @@ export const RegisterList = ({ registers, updateRegisters }: Props) => {
         <>
             <div className="w-full mt-6">
                 {erro && <p className="text-red-500 mb-2">{erro}</p>}
-                <h2 className="font-patrick text-3xl font-semibold mb-2">Registros de hoje:</h2>
+                <h2 className="font-patrick text-3xl font-semibold mb-2">Registros</h2>
 
                 <div className="grid grid-cols-12 bg-pink-200 text-pink-900 font-patrick text-xl font-semibold py-2 px-4 rounded-t-md">
                     <span className='col-span-2'>Data</span>
