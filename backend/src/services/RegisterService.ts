@@ -1,8 +1,7 @@
 import { IRegisterService } from "./interface/IRegisterService";
 import { openDb } from "../db/Database";
 import { Register } from "../types/Register";
-
-const DATABASE_PATH = String(process.env.DATABASE_PATH);
+import { DATABASE_PATH } from "../config";
 
 export class RegisterService implements IRegisterService {
 
